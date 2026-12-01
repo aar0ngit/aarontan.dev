@@ -133,11 +133,18 @@ h1 span { display: block; color: var(--field); }
 .shot img { width: 100%; height: auto; }
 
 /* numbers strip */
-.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 64px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
 .numbers div { padding: 18px 18px 16px 0; min-width: 0; }
 .numbers div + div { padding-left: 18px; border-left: 1px solid var(--line); }
-.numbers b { display: block; font: 900 clamp(44px, 5.5vw, 68px)/.9 var(--display); }
-.numbers span { font-size: 14.5px; color: var(--ink-2); }
+.numbers b { display: block; margin-top: 8px; font: 700 clamp(22px, 2.3vw, 28px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+
+/* "open to internships" badge above the name */
+.avail {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; margin-bottom: 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  font: 500 12.5px/1.2 var(--mono); letter-spacing: .04em; color: var(--ink);
+}
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: #2fa866; box-shadow: 0 0 0 3px rgba(47,168,102,.22); }
 
 /* ---------- sections ---------- */
 section.sec { padding-block: 92px; }
@@ -202,10 +209,7 @@ h2 { font: 800 clamp(48px, 7vw, 88px)/.88 var(--display); text-transform: upperc
 .edu-main { background: #1f5b3d; color: #fff; border-radius: 6px; padding: 34px; display: grid; gap: 22px; }
 .edu-main .label { color: rgba(255,255,255,.75); }
 .edu-main h3 { font: 800 46px/.95 var(--display); text-transform: uppercase; }
-.gpa-row { display: flex; flex-wrap: wrap; gap: 20px 44px; }
-.gpa { display: flex; align-items: baseline; gap: 10px; }
-.gpa b { font: 900 92px/.8 var(--display); color: #f0c419; }
-.gpa span { font: 400 14px var(--mono); color: rgba(255,255,255,.75); }
+.gpa-line { font: 400 13.5px/1.5 var(--mono); color: rgba(255,255,255,.7); }
 .mods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; font-size: 15px; }
 .mods li { padding-left: 16px; position: relative; }
 .mods li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: #f0c419; transform: rotate(45deg); }
@@ -233,7 +237,7 @@ footer { margin-top: 90px; padding-top: 20px; border-top: 1px solid var(--line);
 /* ---------- intro: contour map draws in, scoreboard settles, then the name flies into the hero (head script decides if it plays) ---------- */
 .intro-h1 .hero h1 { opacity: 0; }
 .intro-on .top { translate: 0 -100%; }
-.intro-on .hero .label, .intro-on .hero .intro, .intro-on .hero .ctas, .intro-on .hero .small-links,
+.intro-on .hero .avail, .intro-on .hero .split .label, .intro-on .hero .intro, .intro-on .hero .ctas, .intro-on .hero .small-links,
 .intro-on .hero .shot, .intro-on .hero .numbers { opacity: 0; }
 .splash { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
 .sp-field { position: absolute; inset: 0; background: #1f5b3d; }
@@ -273,9 +277,6 @@ footer { margin-top: 90px; padding-top: 20px; border-top: 1px solid var(--line);
   .hero .wrap.split, .proj, .edu { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap.split { gap: 44px; }
   .proj-media { border-right: 0; border-bottom: 1px solid var(--line); }
-  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .numbers div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .numbers div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .beyond { grid-template-columns: minmax(0, 1fr); }
   .links a.opt { display: none; }
@@ -284,6 +285,8 @@ footer { margin-top: 90px; padding-top: 20px; border-top: 1px solid var(--line);
   .links { gap: 14px; }
   .links a.opt2 { display: none; }
   .hero { padding-top: 40px; }
+  .numbers { grid-template-columns: minmax(0, 1fr); }
+  .numbers div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   section.sec { padding-block: 72px; }
   .sec-no { width: 42px; height: 42px; font-size: 24px; }
   .proj-body, .edu-main { padding: 22px; }
@@ -291,7 +294,6 @@ footer { margin-top: 90px; padding-top: 20px; border-top: 1px solid var(--line);
   .mods { grid-template-columns: minmax(0, 1fr); }
   .kit { grid-template-columns: minmax(0, 1fr); }
   .kit > div { border-bottom: 1px solid var(--line); padding-right: 0; }
-  .gpa b { font-size: 76px; }
   .results thead { display: none; }
   .results tr { display: grid; gap: 10px; padding: 20px 16px; border-top: 1px solid var(--line); }
   .results tr:first-child { border-top: 0; }
@@ -350,6 +352,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 <section class="hero" id="top" data-tone="top">
   <div class="wrap split">
     <div>
+      <div class="avail"><i aria-hidden="true"></i>Open to internships · Singapore</div>
       <div class="label">Year 2 · Diploma in IT · Singapore Polytechnic</div>
       <h1>Aaron <span>Tan</span></h1>
       <p class="intro">I'm an IT student specialising in cybersecurity and cloud. I build web apps with Node.js and SQL, and two of them are live: you can try both from this page.</p>
@@ -379,10 +382,9 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 
   <div class="wrap">
     <div class="numbers">
-      <div><b>3.71</b><span>cumulative GPA</span></div>
-      <div><b>3.87</b><span>GPA last semester</span></div>
-      <div><b>2</b><span>projects live on the web</span></div>
-      <div><b>2028</b><span>expected graduation</span></div>
+      <div><span class="label">Institution</span><b>Singapore Polytechnic</b></div>
+      <div><span class="label">Diploma</span><b>Information Technology</b></div>
+      <div><span class="label">Expected graduation</span><b>April 2028</b></div>
     </div>
   </div>
 </section>
@@ -391,7 +393,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">1</span><h2>Projects</h2>
-      <p class="sec-note">Both are school projects and both are live. Stubby runs on a free server, so it can take about a minute to wake up.</p>
+      <p class="sec-note">All three are school projects. Stubby and Planet Hopper are live; Stubby runs on a free server, so it can take about a minute to wake up. The AWS build ran in a time-limited school lab account, so it has no public link.</p>
     </div>
 
     <div class="projects">
@@ -445,6 +447,31 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
           </details>
           <p class="built"><b>Built with</b> Node.js, Express, MySQL, JWT, HTML canvas, Vercel</p>
           <div class="proj-links"><a class="btn flag" href="https://planet-hopper-three.vercel.app/" target="_blank" rel="noopener" data-t="planet hopper live">Play Planet Hopper</a><a class="btn" href="https://github.com/aar0ngit/PlanetHopper" target="_blank" rel="noopener" data-t="planet hopper github">Source code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" id="proj-cloud">
+        <div class="proj-media">
+          <div class="bar">AWS architecture · us-east-1</div>
+          <img src="assets/cloud-architecture.jpg" alt="Architecture diagram: a load balancer in public subnets sends traffic to private EC2 servers in two Availability Zones, with Auto Scaling, CloudWatch, RDS and S3" width="1200" height="658" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <div class="proj-meta"><span class="label">Team of 2</span><span class="label">Nov 2026</span><span class="label">My part: network &amp; cost</span></div>
+          <h3>Admissions on AWS</h3>
+          <p>A web tier for a university admissions portal that <b>keeps running when a server dies</b>. A load balancer sends traffic to private servers in two AWS data centres, and Auto Scaling replaces failed servers and adds more under load.</p>
+          <p><b>I built the network</b> the servers run in, set the security rules between the layers, wrote the success criteria and priced the whole thing for a year.</p>
+          <details class="more" data-t="cloud details">
+            <summary>More details</summary>
+            <ul>
+              <li><b>My network:</b> a 10.10.0.0/16 VPC split into public, app and database subnets in each of two Availability Zones, each layer with its own route table. Only the public subnets can reach the internet gateway.</li>
+              <li><b>Locked down:</b> the servers have no public IP, and the app only accepts traffic on port 3000 from the load balancer's security group.</li>
+              <li><b>Cost:</b> USD 47.53 a month (USD 570 a year) for the baseline, and USD 169.73 a month for the full staff design with a standby database, NAT gateways and private endpoints.</li>
+              <li><b>Recovery test:</b> we stopped a live server mid-test. Auto Scaling replaced it and the new server answered 29 seconds later.</li>
+              <li><b>Load test:</b> 1,186 requests at 4 per second with no failures. The group grew from 2 to 4 servers, then shrank back once traffic dropped.</li>
+              <li><b>My teammate's part:</b> the load balancer, Auto Scaling, server template and test runs, plus the optional HTTPS, database and sign-in design.</li>
+            </ul>
+          </details>
+          <p class="built"><b>Built with</b> AWS VPC, EC2, Application Load Balancer, Auto Scaling, CloudWatch, RDS, S3, AWS Pricing Calculator</p>
         </div>
       </article>
     </div>
@@ -533,10 +560,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
         <div class="label">Apr 2025 – Apr 2028 (expected)</div>
         <h3>Singapore Polytechnic</h3>
         <p>Diploma in Information Technology, specialising in Cybersecurity and Cloud Computing.</p>
-        <div class="gpa-row">
-          <div class="gpa"><b>3.71</b><span>/ 4.00<br>cumulative GPA</span></div>
-          <div class="gpa"><b>3.87</b><span>/ 4.00<br>latest semester</span></div>
-        </div>
+        <p class="gpa-line">cGPA 3.71 / 4.00 · latest semester 3.87</p>
         <ul class="mods">
           <li>Software Engineering Practice</li>
           <li>Front-End Web Development</li>
@@ -677,7 +701,7 @@ function setTone(t) {
   const root = document.documentElement;
   if (!root.classList.contains('intro-on')) return;
   const h1 = document.querySelector('.hero h1'), header = document.querySelector('.top');
-  const items = [...document.querySelectorAll('.hero .label, .hero .intro, .hero .ctas, .hero .small-links, .hero .shot, .hero .numbers')];
+  const items = [...document.querySelectorAll('.hero .avail, .hero .split .label, .hero .intro, .hero .ctas, .hero .small-links, .hero .shot, .hero .numbers')];
   const W = innerWidth, H = innerHeight, CREAM = '#f3f1ea', FLAG = '#f0c419', DOMAIN = 'AARONTAN.DEV';
 
   // contour rings: same wobbly-hill shapes as the page background, sized to this screen
